@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10141a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="BreatheFree — Your personal quit-smoking companion. No signup. No judgment. Just freedom.">
+  <title>BreatheFree</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+  <!-- ========== ACCENT LINE ========== -->
+  <div class="accent-line" style="position:fixed;top:0;left:0;right:0;z-index:999;"></div>
+
+  <!-- ===================================================
+       SCREEN 1: ENTRY
+       =================================================== -->
+  <section data-screen="entry" class="screen-entry">
+    <h1 class="screen-entry__question animate-fade-in-up">Do you want to quit smoking right now?</h1>
+    <p class="screen-entry__subtitle animate-fade-in-up" style="animation-delay:0.1s">
+      This takes 2 minutes. No signup. No judgment.
+    </p>
+    <div class="screen-entry__buttons animate-fade-in-up" style="animation-delay:0.2s">
+      <button class="btn btn-primary btn-block" id="btn-ready">YES, I'M READY</button>
+      <button class="btn btn-secondary btn-block" id="btn-not-yet">NOT YET</button>
+    </div>
+    <p class="screen-entry__footer animate-fade-in" style="animation-delay:0.4s">
+      #1 reason people quit: they decided to
+    </p>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 2: NUDGE
+       =================================================== -->
+  <section data-screen="nudge" class="screen-nudge">
+    <h2 class="screen-nudge__title">That's okay. But before you go...</h2>
+
+    <div class="screen-nudge__stats">
+      <div class="loss-stat">
+        <span class="loss-stat__value">$9.50</span>
+        <span class="loss-stat__label">per day</span>
+      </div>
+      <div class="loss-stat">
+        <span class="loss-stat__value">20</span>
+        <span class="loss-stat__label">cigarettes</span>
+      </div>
+      <div class="loss-stat">
+        <span class="loss-stat__value">2.4h</span>
+        <span class="loss-stat__label">of life</span>
+      </div>
+    </div>
+
+    <p class="screen-nudge__fact">
+      Your body starts healing in 20 minutes after your last cigarette...
+    </p>
+
+    <p class="screen-nudge__social">
+      <strong>12,847</strong> people started this week
+    </p>
+
+    <div class="screen-nudge__buttons">
+      <button class="btn btn-primary btn-block" id="nudge-ready">Actually, I'm ready</button>
+      <button class="btn btn-secondary btn-block" id="nudge-remind">Remind me tomorrow</button>
+      <button class="btn btn-ghost btn-block" id="nudge-explore">Just let me explore</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 3: TRIGGERS
+       =================================================== -->
+  <section data-screen="triggers" class="screen-triggers">
+    <h2 class="screen-triggers__title">Know Your Triggers</h2>
+
+    <div>
+      <p class="screen-triggers__section-label">When do you smoke?</p>
+      <div class="screen-triggers__chips" id="trigger-chips">
+        <!-- Populated by triggers.js -->
+      </div>
+    </div>
+
+    <div>
+      <p class="screen-triggers__section-label">Why do you smoke?</p>
+      <div class="screen-triggers__grid" id="trigger-grid">
+        <!-- Populated by triggers.js -->
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="triggers-continue" style="margin-top:auto;">Continue</button>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 4: IDENTITY
+       =================================================== -->
+  <section data-screen="identity" class="screen-identity">
+    <h2 class="screen-identity__title">Your New Identity</h2>
+    <p class="screen-identity__subtitle">
+      You are not quitting something. You are becoming someone.
+    </p>
+
+    <!-- Affirmation card -->
+    <div class="affirmation-card" id="identity-affirmation">
+      <p class="affirmation-card__text">"I am not a smoker who is trying to quit. I am a non-smoker."</p>
+      <p class="affirmation-card__hint">Tap for another</p>
+    </div>
+
+    <!-- Future self timeline -->
+    <div class="screen-identity__timeline">
+      <p class="screen-triggers__section-label">Your healing timeline</p>
+      <input
+        type="range"
+        class="timeline-slider"
+        id="timeline-slider"
+        min="0"
+        max="5"
+        value="0"
+        step="1"
+      >
+      <div class="screen-identity__timeline-labels">
+        <span id="timeline-label-start">Now</span>
+        <span id="timeline-current-label" class="text-primary" style="font-weight:600;"></span>
+        <span id="timeline-label-end">1 Year</span>
+      </div>
+      <div class="screen-identity__benefit">
+        <p class="screen-identity__benefit-text" id="timeline-benefit-text"></p>
+      </div>
+    </div>
+
+    <!-- Commitment -->
+    <div class="screen-identity__commitment">
+      <label for="commitment-input">Write your commitment (optional)</label>
+      <input
+        type="text"
+        class="input-field"
+        id="commitment-input"
+        placeholder="I'm doing this because..."
+        maxlength="200"
+      >
+      <button class="btn btn-primary btn-block" id="seal-commitment">Seal My Commitment</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 5: DASHBOARD
+       =================================================== -->
+  <section data-screen="dashboard" class="screen-dashboard">
+    <div class="screen-dashboard__header">
+      <span class="screen-dashboard__logo">BreatheFree</span>
+      <span class="screen-dashboard__greeting" id="dashboard-greeting">Your journey begins</span>
+    </div>
+
+    <!-- Streak Card -->
+    <div class="streak-card">
+      <div class="streak-card__days" id="streak-days">0</div>
+      <div class="streak-card__label">days smoke-free</div>
+      <div class="streak-progress">
+        <div class="streak-progress__fill" id="streak-progress-fill" style="width:0%"></div>
+      </div>
+      <div class="streak-progress__next" id="streak-next-milestone">Next: 1 Day</div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="screen-dashboard__stats">
+      <div class="stat-card">
+        <span class="stat-card__icon">💰</span>
+        <span class="stat-card__value" id="stat-money">$0.00</span>
+        <span class="stat-card__label">Saved</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__icon">🚭</span>
+        <span class="stat-card__value" id="stat-cigarettes">0</span>
+        <span class="stat-card__label">Avoided</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__icon">❤️</span>
+        <span class="stat-card__value" id="stat-life">0.0h</span>
+        <span class="stat-card__label">Life Regained</span>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <p class="screen-dashboard__section-title">Achievements</p>
+    <div class="badges-scroll" id="badges-container">
+      <!-- Populated by dashboard.js -->
+    </div>
+
+    <!-- Affirmation -->
+    <div class="affirmation-card" id="affirmation-card">
+      <p class="affirmation-card__text" id="affirmation-text">"I am stronger than any craving."</p>
+      <p class="affirmation-card__hint">Tap for inspiration</p>
+    </div>
+
+    <!-- Relapse link -->
+    <div class="screen-dashboard__relapse-link">
+      <a href="#" id="relapse-link">I had a cigarette...</a>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 6: URGE (Overlay)
+       =================================================== -->
+  <section data-screen="urge" class="screen-urge">
+    <button class="close-btn" id="urge-close" aria-label="Close">&times;</button>
+
+    <!-- Main urge content -->
+    <div id="urge-main-content" style="display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);width:100%;max-width:360px;">
+      <!-- Countdown Timer -->
+      <div class="screen-urge__timer-container">
+        <svg class="progress-ring" width="160" height="160" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="tealGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#46f6c1"/>
+              <stop offset="100%" stop-color="#0566d9"/>
+            </linearGradient>
+          </defs>
+          <circle class="progress-ring__track" cx="60" cy="60" r="54"/>
+          <circle class="progress-ring__fill" id="urge-ring-fill" cx="60" cy="60" r="54"
+                  stroke-dasharray="339.29" stroke-dashoffset="0"/>
+        </svg>
+        <div class="screen-urge__timer-text">
+          <span class="screen-urge__timer-label" id="urge-timer-label">This urge will pass in...</span>
+          <span class="screen-urge__timer-seconds" id="urge-seconds">90</span>
+        </div>
+      </div>
+
+      <!-- Breathing Guide -->
+      <div class="screen-urge__breathing">
+        <div class="breathing-circle" id="breathing-circle">
+          <span class="breathing-circle__text">Breathe</span>
+        </div>
+      </div>
+
+      <!-- Encouragement -->
+      <p class="encouragement" id="encouragement-text">You are stronger than this craving.</p>
+
+      <!-- Distractions -->
+      <div class="screen-urge__distractions">
+        <p class="screen-urge__distractions-title">Need a distraction?</p>
+
+        <div class="distraction-card" id="distraction-tap-card">
+          <span class="distraction-card__icon">👆</span>
+          <div class="distraction-card__info">
+            <span class="distraction-card__title">Tap Game</span>
+            <span class="distraction-card__desc">Tap as fast as you can</span>
+          </div>
+        </div>
+
+        <div class="distraction-card" id="distraction-quiz-card">
+          <span class="distraction-card__icon">🧠</span>
+          <div class="distraction-card__info">
+            <span class="distraction-card__title">Quick Quiz</span>
+            <span class="distraction-card__desc">Test your knowledge</span>
+          </div>
+        </div>
+
+        <div class="distraction-card" id="distraction-squeeze-card">
+          <span class="distraction-card__icon">✊</span>
+          <div class="distraction-card__info">
+            <span class="distraction-card__title">Squeeze & Release</span>
+            <span class="distraction-card__desc">Physical tension relief</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAP GAME distraction -->
+    <div class="distraction-view" id="distraction-tap">
+      <button class="btn btn-ghost distraction-back">&larr; Back</button>
+      <h3>Tap Game</h3>
+      <p class="text-dim text-sm">Tap the box as many times as you can!</p>
+      <div class="tap-area" id="tap-area">
+        <div class="tap-area__count" id="tap-count">0</div>
+        <p class="text-dim text-sm" style="margin-top:var(--space-sm);">taps</p>
+      </div>
+    </div>
+
+    <!-- QUIZ distraction -->
+    <div class="distraction-view" id="distraction-quiz">
+      <button class="btn btn-ghost distraction-back">&larr; Back</button>
+      <h3>True or False?</h3>
+      <p class="quiz-question" id="quiz-question-text">Loading...</p>
+      <div class="quiz-buttons">
+        <button class="btn btn-primary btn-sm" id="quiz-true" style="flex:1;">True</button>
+        <button class="btn btn-secondary btn-sm" id="quiz-false" style="flex:1;">False</button>
+      </div>
+      <p class="quiz-result" id="quiz-result"></p>
+    </div>
+
+    <!-- SQUEEZE distraction -->
+    <div class="distraction-view" id="distraction-squeeze">
+      <button class="btn btn-ghost distraction-back">&larr; Back</button>
+      <h3>Squeeze & Release</h3>
+      <div style="text-align:center;max-width:300px;">
+        <p class="text-dim" style="margin-bottom:var(--space-lg);">
+          Clench both fists as hard as you can for 5 seconds, then release slowly. Repeat 3 times.
+        </p>
+        <div style="font-size:4rem;margin-bottom:var(--space-md);">✊</div>
+        <p style="font-size:var(--font-sm);color:var(--secondary);">
+          Feel the tension leave your hands. Notice how different relaxation feels from tension.
+          That contrast is what freedom feels like.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 7: RELAPSE
+       =================================================== -->
+  <section data-screen="relapse" class="screen-relapse">
+    <h2 class="screen-relapse__title">It's okay. One cigarette doesn't erase your progress.</h2>
+
+    <!-- Stats preserved -->
+    <div class="screen-relapse__stats-preserved">
+      <h4>What you've achieved</h4>
+      <div class="screen-relapse__stats-grid">
+        <div class="stat-card">
+          <span class="stat-card__icon">💰</span>
+          <span class="stat-card__value" id="relapse-stat-money">$0.00</span>
+          <span class="stat-card__label">Saved</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__icon">🚭</span>
+          <span class="stat-card__value" id="relapse-stat-cigarettes">0</span>
+          <span class="stat-card__label">Avoided</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__icon">❤️</span>
+          <span class="stat-card__value" id="relapse-stat-life">0.0h</span>
+          <span class="stat-card__label">Life Regained</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trigger select -->
+    <div class="screen-relapse__trigger-select">
+      <p class="screen-relapse__trigger-label">What triggered this?</p>
+      <div class="pill-group" id="relapse-triggers">
+        <!-- Populated by relapse.js -->
+      </div>
+    </div>
+
+    <!-- Recovery actions -->
+    <div class="screen-relapse__actions">
+      <button class="btn btn-primary btn-block" id="relapse-restart">Restart My Streak</button>
+      <button class="btn btn-secondary btn-block" id="relapse-journal">Talk Through It</button>
+      <button class="btn btn-ghost btn-block" id="relapse-breathe">Breathe & Reset</button>
+    </div>
+
+    <p class="screen-relapse__reassurance">
+      94% of successful quitters experienced relapse.
+    </p>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 8: SETTINGS
+       =================================================== -->
+  <section data-screen="settings" class="screen-settings">
+    <h2 class="screen-settings__title">Settings</h2>
+
+    <div class="settings-group">
+      <p class="settings-group__label">Smoking habits</p>
+
+      <div class="settings-row">
+        <span class="settings-row__label">Cigarettes per day</span>
+        <div class="settings-row__value">
+          <input type="number" class="settings-row__input" id="settings-cigs" min="1" max="100" value="20">
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-row__label">Price per cigarette ($)</span>
+        <div class="settings-row__value">
+          <input type="number" class="settings-row__input" id="settings-price" min="0.01" step="0.01" value="0.475">
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <p class="settings-group__label">About</p>
+      <div class="settings-row">
+        <span class="settings-row__label">Version</span>
+        <span class="text-dim">1.0.0</span>
+      </div>
+      <div class="settings-row">
+        <span class="settings-row__label">Data storage</span>
+        <span class="text-dim">Local only</span>
+      </div>
+    </div>
+
+    <div class="settings-danger">
+      <button class="btn-danger" id="settings-reset">Reset All Data</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       JOURNAL OVERLAY
+       =================================================== -->
+  <div class="overlay" id="journal-overlay">
+    <div class="journal-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-lg);">
+        <h3>Write it out</h3>
+        <button class="close-btn" id="journal-close" aria-label="Close" style="position:static;width:36px;height:36px;font-size:var(--font-lg);">&times;</button>
+      </div>
+      <p class="text-dim text-sm" style="margin-bottom:var(--space-md);">
+        Express what you're feeling. No one else will see this.
+      </p>
+      <textarea
+        class="input-field"
+        id="journal-textarea"
+        rows="6"
+        placeholder="I'm feeling..."
+        style="resize:vertical;min-height:120px;"
+      ></textarea>
+      <button class="btn btn-primary btn-block" id="journal-save" style="margin-top:var(--space-md);">
+        Save & Restart
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       SOS FLOATING BUTTON
+       =================================================== -->
+  <div class="sos-container" id="sos-container">
+    <button class="btn btn-sos floating-btn" id="sos-btn" aria-label="SOS - I have an urge">
+      SOS
+    </button>
+  </div>
+
+  <!-- ===================================================
+       BOTTOM NAV
+       =================================================== -->
+  <nav class="nav-bar" id="nav-bar" style="display:none;" aria-label="Main navigation">
+    <button class="nav-bar__item" data-nav="dashboard">
+      <span class="nav-bar__icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-bar__item" data-nav="triggers">
+      <span class="nav-bar__icon">⚡</span>
+      <span>Triggers</span>
+    </button>
+    <button class="nav-bar__item" data-nav="identity">
+      <span class="nav-bar__icon">🧘</span>
+      <span>Identity</span>
+    </button>
+    <button class="nav-bar__item" data-nav="settings">
+      <span class="nav-bar__icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================
+       SCRIPTS (order matters: storage first, app last)
+       =================================================== -->
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/triggers.js"></script>
+  <script src="js/identity.js"></script>
+  <script src="js/urge.js"></script>
+  <script src="js/relapse.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
